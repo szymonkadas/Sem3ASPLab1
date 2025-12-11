@@ -16,6 +16,8 @@
 - **Song**: id, title, artistId, listenedTimes, createdAt, updatedAt
 - **Artist**: id, name, centsPerThousandListeners, createdAt, updatedAt
 - **Listener**: id, name, favouriteSongsIds, createdAt, updatedAt
+**new thing**
+- **Playlists**
 
 ---
 

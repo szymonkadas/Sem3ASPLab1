@@ -1,0 +1,852 @@
+{
+	"info": {
+		"_postman_id": "f9a4931d-c84b-4c49-b522-40daf1da2e0c",
+		"name": "dotnetLabAPI",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28807482"
+	},
+	"item": [
+		{
+			"name": "Register",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"you@example.com\",\r\n  \"password\": \"YourP@ss1\"\r\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Users/register",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Users",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Login returned 200\", () => pm.response.to.have.status(200));\r",
+							"try {\r",
+							"  const json = pm.response.json();\r",
+							"  if (json && json.accessToken) {\r",
+							"    pm.environment.set(\"accessToken\", json.accessToken);\r",
+							"    pm.environment.set(\"authHeader\", \"Bearer \" + json.accessToken);\r",
+							"    if (json.refreshToken) pm.environment.set(\"refreshToken\", json.refreshToken);\r",
+							"    const expiresIn = json.expiresIn || 3600;\r",
+							"    pm.environment.set(\"tokenExpiresAt\", new Date(Date.now() + expiresIn * 1000).toISOString());\r",
+							"  } else {\r",
+							"    console.warn(\"No accessToken in login response\");\r",
+							"  }\r",
+							"} catch (e) {\r",
+							"  console.warn(\"Login response parsing failed\", e);\r",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"you@example.com\",\r\n  \"password\": \"YourP@ss1\"\r\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Users/login?useCookies=false&useSessionCookies=false",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Users",
+						"login"
+					],
+					"query": [
+						{
+							"key": "useCookies",
+							"value": "false"
+						},
+						{
+							"key": "useSessionCookies",
+							"value": "false"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "RefreshToken",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Login returned 200\", () => pm.response.to.have.status(200));\r",
+							"try {\r",
+							"  const json = pm.response.json();\r",
+							"  if (json && json.accessToken) {\r",
+							"    pm.environment.set(\"accessToken\", json.accessToken);\r",
+							"    pm.environment.set(\"authHeader\", \"Bearer \" + json.accessToken);\r",
+							"    if (json.refreshToken) pm.environment.set(\"refreshToken\", json.refreshToken);\r",
+							"    const expiresIn = json.expiresIn || 3600;\r",
+							"    pm.environment.set(\"tokenExpiresAt\", new Date(Date.now() + expiresIn * 1000).toISOString());\r",
+							"  } else {\r",
+							"    console.warn(\"No accessToken in login response\");\r",
+							"  }\r",
+							"} catch (e) {\r",
+							"  console.warn(\"Login response parsing failed\", e);\r",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"refreshToken\": \"{{refreshToken}}\"\r\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Users/refresh",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Users",
+						"refresh"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CreateListener",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {}
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Alice Example\",\r\n  \"username\": \"alice\",\r\n  \"email\": \"alice@example.com\",\r\n  \"password\": \"P@ssw0rd\"\r\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Listeners",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Listeners"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetPaginatedListeners",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Listeners?PageNumber=1&PageSize=10",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Listeners"
+					],
+					"query": [
+						{
+							"key": "PageNumber",
+							"value": "1"
+						},
+						{
+							"key": "PageSize",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetListenerByUsername",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Listeners/by-username?Username=alice",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Listeners",
+						"by-username"
+					],
+					"query": [
+						{
+							"key": "Username",
+							"value": "alice"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateListener",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"id\": 2,\r\n  \"name\": \"Alice Updated\"\r\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Listeners/2",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Listeners",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DeleteListener",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Listeners/2",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Listeners",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CreateArtist",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"The Example Band01\",\r\n  \"username\": \"exampleband01\",\r\n  \"email\": \"artist01@example.com\",\r\n  \"bio\": \"Sample artist01\",\r\n  \"payoutTier\": \"Gold\",\r\n  \"password\": \"P@ssw0rd0\"\r\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Artists",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Artists"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CreateAnotherArtist",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Example\",\r\n  \"username\": \"exampleband67\",\r\n  \"email\": \"artist67@example.com\",\r\n  \"bio\": \"Sample artist67\",\r\n  \"payoutTier\": \"Silver\",\r\n  \"password\": \"P@ssw0rd067\"\r\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Artists",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Artists"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetPaginatedArtists",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Artists?PageNumber=1&PageSize=10",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Artists"
+					],
+					"query": [
+						{
+							"key": "PageNumber",
+							"value": "1"
+						},
+						{
+							"key": "PageSize",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetArtistByName",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Artists/by-name?Name=Example",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Artists",
+						"by-name"
+					],
+					"query": [
+						{
+							"key": "Name",
+							"value": "Example"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetArtistByEmail",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Artists/by-email?Email=artist@example.com",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Artists",
+						"by-email"
+					],
+					"query": [
+						{
+							"key": "Email",
+							"value": "artist@example.com"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CreateSong",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"Example Song67\",\r\n  \"artistId\": 1\r\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Songs",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Songs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetPaginatedSongs",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Songs?PageNumber=1&PageSize=10",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Songs"
+					],
+					"query": [
+						{
+							"key": "PageNumber",
+							"value": "1"
+						},
+						{
+							"key": "PageSize",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSongsByArtist",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Songs/by-artist?ArtistId=1&PageNumber=1&PageSize=10",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Songs",
+						"by-artist"
+					],
+					"query": [
+						{
+							"key": "ArtistId",
+							"value": "1"
+						},
+						{
+							"key": "PageNumber",
+							"value": "1"
+						},
+						{
+							"key": "PageSize",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PlaySong",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Songs/play/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Songs",
+						"play",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateSong",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"id\": 1,\r\n  \"title\": \"Updated Title\",\r\n  \"artistId\": 1\r\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Songs/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Songs",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DeleteSong",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Songs/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Songs",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CreatePlaylist",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"My Test Playlist\",\r\n  \"listenerId\": 1\r\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Playlists",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Playlists"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetPaginatedPlaylists",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Playlists?PageNumber=1&PageSize=10",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Playlists"
+					],
+					"query": [
+						{
+							"key": "PageNumber",
+							"value": "1"
+						},
+						{
+							"key": "PageSize",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetPlaylistById",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Playlists/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Playlists",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DeletePlaylist",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{authHeader}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Playlists/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Playlists",
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
