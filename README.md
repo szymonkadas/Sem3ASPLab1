@@ -1,5 +1,3 @@
-# THIS FILE EXISTS ONLY BECAUSE I THINK THAT README-TEMPLATE MAY BE AUTO-GENERATED - SO TO PRESERVE MY NOTES I LEAVE THE COPY HERE :D
-
 # CleanArchitecture
 
 The project was generated using the [Clean.Architecture.Solution.Template](https://github.com/jasontaylordev/CleanArchitecture) version caPackageVersion.
